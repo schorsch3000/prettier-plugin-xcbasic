@@ -1,0 +1,35 @@
+{
+  "name": "prettier-plugin-xcbasic",
+  "version": "0.1.0",
+  "description": "Totally vibecoded Prettier plugin for XC=BASIC (.bas) source files",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "prettier",
+    "plugin",
+    "xc-basic",
+    "6502",
+    "basic"
+  ],
+
+  "license": "MIT",
+  "peerDependencies": {
+    "prettier": "^3.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  },
+  "scripts": {
+    "test": "node test/run-tests.mjs",
+    "test:corpus": "node test/corpus-check.mjs",
+    "test:all": "npm run test && npm run test:corpus"
+  }
+}
