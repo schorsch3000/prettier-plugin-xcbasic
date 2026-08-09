@@ -491,7 +491,7 @@ const plugin = {
   },
   parsers: {
     [parserName]: {
-      parse: (text) => ({ type: "Program", source: text }),
+      parse: (text, options) => ({ type: "Program", source: formatSource(text, options) }),
       astFormat,
       locStart: () => 0,
       locEnd: (node) => node.source.length
@@ -499,7 +499,7 @@ const plugin = {
   },
   printers: {
     [astFormat]: {
-      print: (path, options) => formatSource(path.getValue().source, options)
+      print: (path) => path.getValue().source
     }
   }
 };
