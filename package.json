@@ -1,6 +1,6 @@
 {
   "name": "prettier-plugin-xcbasic",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Totally vibecoded Prettier plugin for XC=BASIC (.bas) source files",
   "type": "module",
   "main": "src/index.mjs",
@@ -19,7 +19,6 @@
     "6502",
     "basic"
   ],
-
   "license": "MIT",
   "peerDependencies": {
     "prettier": "^3.0.0"
