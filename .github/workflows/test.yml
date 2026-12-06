@@ -1,0 +1,45 @@
+name: test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["18", "20", "22"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: plugin
+
+      # corpus-check.mjs reads ../examples/**/*.bas
+      - name: Checkout XC=BASIC examples
+        uses: actions/checkout@v4
+        with:
+          repository: neilsf/xc-basic3
+          path: xc-basic3
+          sparse-checkout: examples
+
+      - name: Link examples
+        run: ln -s xc-basic3/examples examples
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: plugin/package-lock.json
+
+      - name: Install dependencies
+        working-directory: plugin
+        run: npm ci
+
+      - name: Run fixture and corpus checks
+        working-directory: plugin
+        run: npm run test:all
